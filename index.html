@@ -51,6 +51,10 @@ li.slot{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:14px;backgrou
 .meta{color:var(--mute);font-size:15px;margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tag{font-size:13px;padding:2px 9px;border-radius:999px;background:light-dark(#e9eef6,#1b3250);color:var(--ink)}
 .tag.cls{background:light-dark(#dcebff,#173d6b)}
+li.rz{background:linear-gradient(135deg,#a50d12,#6e0609);border-color:#d50a0a;color:#fff;box-shadow:0 0 0 1px #d50a0a}
+li.rz .t span,li.rz .meta{color:#ffd9d9}
+li.rz .tag{background:rgba(255,255,255,.16);color:#fff}
+.rzpill{font:800 12px Inter,sans-serif;letter-spacing:.08em;color:#a50d12;background:#fff;padding:2px 8px;border-radius:999px}
 li.now{background:var(--now);border-color:var(--azure);box-shadow:0 0 0 1px var(--azure)}
 .nowpill{font:600 12px Inter,sans-serif;color:#fff;background:var(--azure);padding:2px 8px;border-radius:999px}
 li.gap{background:var(--gap);border:1px dashed light-dark(#e2c48f,#6b5627);color:var(--gapink)}
@@ -172,7 +176,7 @@ function render(){
  for(const r of rs){
   const live=isToday&&mins(n)>=mins(r.start)&&mins(n)<mins(r.end);
   const cls=/class/i.test(r.kind||'');
-  out.push(`<li class="slot${live?' now':''}"><div class="t">${esc(fmt(r.start))}<span>to ${esc(fmt(r.end))}</span></div><div><div class="room">${esc(r.room)}</div><div class="meta">${live?'<span class="nowpill">Now</span>':''}<span class="tag${cls?' cls':''}">${esc(r.kind||'Study room')}</span>${Number(cap[r.room])>0?`<span>Fits ${esc(cap[r.room])}</span>`:''}${r.note?`<span>${esc(r.note)}</span>`:''}</div></div></li>`);
+  out.push(`<li class="slot${live?' now':''}${r.redzone===true?' rz':''}"><div class="t">${esc(fmt(r.start))}<span>to ${esc(fmt(r.end))}</span></div><div><div class="room">${esc(r.room)}</div><div class="meta">${r.redzone===true?'<span class="rzpill">RED ZONE</span>':''}${live?'<span class="nowpill">Now</span>':''}<span class="tag${cls?' cls':''}">${esc(r.kind||'Study room')}</span>${Number(cap[r.room])>0?`<span>Fits ${esc(cap[r.room])}</span>`:''}${r.note?`<span>${esc(r.note)}</span>`:''}</div></div></li>`);
   if(mins(r.end)>mins(cur)) cur=r.end;
  }
  list.innerHTML=out.join('')||'<li class="empty">No rooms booked this day.</li>';
