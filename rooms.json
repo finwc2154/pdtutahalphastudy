@@ -210,6 +210,12 @@
     "start": "11:00",
     "end": "14:00",
     "kind": "Classroom"
+   },
+   {
+    "room": "3300C",
+    "start": "14:00",
+    "end": "17:00",
+    "kind": "Study room"
    }
   ]
  }
