@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d2440">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PDT Study">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>PDT Study Rooms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: brotherly, quick to read on a phone between classes
+   IDEA: a departure board for study hours, one day per board
+   PICTURE: the day's schedule itself, big hanging times down the left
+   COLOUR and TYPE: chapter navy + white, azure accent; Libre Caslon titles, Inter body
+   LAYOUT: title, tabs, day chips, the board; request form in one calm column */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f6fa,#0a1626);--panel:light-dark(#ffffff,#102238);--ink:light-dark(#0c1b2e,#eef3fa);
+ --mute:light-dark(#5a6b80,#9fb0c6);--line:light-dark(#dde3ec,#22364f);--navy:#0d2440;--azure:light-dark(#1f6fd1,#5aa2ff);
+ --now:light-dark(#e8f1ff,#16345a);--gap:light-dark(#fbf3e6,#2a2414);--gapink:light-dark(#8a5a12,#e6c27a);--ok:light-dark(#1d7a46,#6fd49b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:26px max(5vw,16px) 0}
+header .in,.wrap{max-width:760px;margin:0 auto}
+h1{font:700 clamp(30px,6vw,44px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:#cfe2ff}
+.sub{margin:8px 0 0;color:#b9c8dc;font-size:15px}
+.tabs{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+.tabs a{flex:none;color:#c6d6ea;text-decoration:none;font-weight:600;font-size:15px;padding:12px 14px;border-bottom:3px solid transparent;min-height:44px}
+.tabs a[aria-current=page]{color:#fff;border-color:#8fc0ff}
+.tabs a:focus-visible{outline:3px solid #8fc0ff;outline-offset:-3px}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px max(5vw,16px);background:var(--navy);border-top:1px solid #1d3a5e}
+.days button{flex:none;scroll-snap-align:start;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid #33557f;background:transparent;color:#dbe7f6;font:500 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.days button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+.days button:focus-visible{outline:3px solid #8fc0ff;outline-offset:2px}
+.days button small{display:block;font-size:12px;opacity:.75;line-height:1.1}
+.wrap{padding:22px max(5vw,16px) 40px}
+section[hidden]{display:none}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h2{font:700 26px/1.1 "Libre Caslon Text",Georgia,serif;margin:0}
+.count{color:var(--mute);font-size:14px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li.slot{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.t{font:600 22px/1.1 Inter,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t span{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:4px}
+.room{font:700 22px/1.15 "Libre Caslon Text",Georgia,serif}
+.meta{color:var(--mute);font-size:15px;margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{font-size:13px;padding:2px 9px;border-radius:999px;background:light-dark(#e9eef6,#1b3250);color:var(--ink)}
+.tag.cls{background:light-dark(#dcebff,#173d6b)}
+li.now{background:var(--now);border-color:var(--azure);box-shadow:0 0 0 1px var(--azure)}
+.nowpill{font:600 12px Inter,sans-serif;color:#fff;background:var(--azure);padding:2px 8px;border-radius:999px}
+li.gap{background:var(--gap);border:1px dashed light-dark(#e2c48f,#6b5627);color:var(--gapink)}
+li.gap .room{font:600 17px Inter,sans-serif}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mute)}
+.foot{margin-top:22px;color:var(--mute);font-size:14px}
+.warn{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--gap);color:var(--gapink);font-size:15px}
+.warn[hidden]{display:none}
+.lead{color:var(--mute);margin:8px 0 18px;max-width:60ch}
+form{display:grid;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label small{font-weight:400;color:var(--mute)}
+input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--azure);outline-offset:1px}
+a.go,button.go{display:inline-flex;align-items:center;text-decoration:none;justify-self:start;min-height:44px;padding:10px 22px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+:root[data-theme=dark] a.go,button.go{display:inline-flex;align-items:center;text-decoration:none;background:#2c6fc4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) a.go,button.go{display:inline-flex;align-items:center;text-decoration:none;background:#2c6fc4}}
+button.go:disabled{opacity:.6;cursor:default}
+.msg{font-size:15px;min-height:1.5em;margin:0}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--gapink)}
+.mine{margin-top:26px}
+.mine h3{font:700 20px "Libre Caslon Text",Georgia,serif;margin:0 0 10px}
+.req{display:flex;justify-content:space-between;gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.req b{display:block}.req p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.req button{flex:none;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.status{font-size:13px;padding:2px 9px;border-radius:999px;background:light-dark(#e9eef6,#1b3250);margin-left:6px;font-weight:500}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card .big{font:700 28px/1.15 "Libre Caslon Text",Georgia,serif;margin:0}
+.card .role{color:var(--mute);margin:4px 0 16px}
+.card .num{font:600 24px Inter,sans-serif;white-space:nowrap}
+.card a{color:var(--azure)}
+@media (prefers-reduced-motion:no-preference){li.slot{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}li.slot{grid-template-columns:4.7em minmax(0,1fr);gap:10px;padding:12px}.t{font-size:19px}.room{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>Study Rooms <em>· Phi Delt</em></h1>
+ <p class="sub">Where the chapter is studying, by day.</p>
+ <nav class="tabs" aria-label="Sections">
+  <a href="#rooms" data-tab="rooms">Rooms</a>
+  <a href="#request" data-tab="request">Request a room</a>
+  <a href="#contact" data-tab="contact">Contact</a>
+ </nav>
+</div></header>
+
+<section id="v-rooms">
+ <nav class="days" id="days" aria-label="Days"></nav>
+ <div class="wrap">
+   <div class="dayhead"><h2 id="dtitle">Loading…</h2><span class="count" id="dcount"></span></div>
+  <ol id="list"></ol>
+  <p class="foot" id="upd">Loading rooms…</p>
+ </div>
+</section>
+
+<section id="v-request" hidden><div class="wrap">
+ <h2>Request a room</h2>
+ <p class="lead">Want a room at a different time, or in a different building? Send a request. Only Finley sees them, and the most-asked ones get booked first.</p>
+ <div class="card">
+  <p style="margin:0 0 16px">Tell us the day, the time, the building, and how many people. It takes about 30 seconds.</p>
+  <a class="go" id="formlink" href="#request" aria-disabled="true">Request form coming soon</a>
+ </div>
+</div></section>
+
+<section id="v-contact" hidden><div class="wrap">
+ <div class="card">
+  <p class="big">Finley Clark</p>
+  <p class="role">Scholarship Chair, Phi Delta Theta</p>
+  <p class="lead" style="margin-bottom:0">Questions about study hours or rooms? Text Finley.</p>
+ </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY0='08:00',DAY1='23:00';
+let days={},manual={},cap={},sel=null;
+const pad=n=>String(n).padStart(2,'0');
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const parseKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const wk=k=>parseKey(k).toLocaleDateString('en-US',{weekday:'short'});
+const md=k=>{const d=parseKey(k);return (d.getMonth()+1)+'/'+d.getDate()};
+const longDay=k=>parseKey(k).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+const fmt=hm=>{let [h,m]=hm.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return h+(m?':'+pad(m):'')+' '+ap};
+const mins=hm=>{const [h,m]=hm.split(':').map(Number);return h*60+m};
+
+/* tabs */
+function showTab(){
+ const t=['rooms','request','contact'].includes(location.hash.slice(1))?location.hash.slice(1):'rooms';
+ for(const n of ['rooms','request','contact']) $('v-'+n).hidden=n!==t;
+ document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===t?'page':'false'));
+}
+window.addEventListener('hashchange',showTab);showTab();
+
+/* rooms board */
+function roomsFor(k){
+ const a=(days[k]?.rooms||[]).concat(manual[k]?.rooms||[]);
+ return a.filter(r=>r&&/^\d\d:\d\d$/.test(r.start)&&/^\d\d:\d\d$/.test(r.end)).sort((x,y)=>mins(x.start)-mins(y.start)||mins(x.end)-mins(y.end));
+}
+function allKeys(){const t=todayKey();return [...new Set([...Object.keys(days),...Object.keys(manual)])].filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&k>=t).sort()}
+function renderDays(){
+ const keys=allKeys();if(!sel||!keys.includes(sel)) sel=keys[0]||null;const t=todayKey();
+ $('days').innerHTML=keys.map(k=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k===sel}">${k===t?'Today':esc(wk(k))}<small>${esc(md(k))}</small></button>`).join('');
+}
+function gapRow(a,b){return `<li class="slot gap"><div class="t">${esc(fmt(a))}<span>to ${esc(fmt(b))}</span></div><div><div class="room">No room booked</div><div class="meta">Send a request if you need one</div></div></li>`}
+function render(){
+ renderDays();const list=$('list');
+ if(!sel){$('dtitle').textContent='No bookings yet';$('dcount').textContent='';list.innerHTML='<li class="empty">Nothing is on the board yet. Check back after the next update.</li>';return}
+ const rs=roomsFor(sel),isToday=sel===todayKey(),n=nowHM();
+ $('dtitle').textContent=(isToday?'Today · ':'')+longDay(sel);
+ $('dcount').textContent=rs.length+(rs.length===1?' room':' rooms');
+ const out=[];let cur=DAY0;
+ for(const r of rs){
+  const live=isToday&&mins(n)>=mins(r.start)&&mins(n)<mins(r.end);
+  const cls=/class/i.test(r.kind||'');
+  out.push(`<li class="slot${live?' now':''}"><div class="t">${esc(fmt(r.start))}<span>to ${esc(fmt(r.end))}</span></div><div><div class="room">${esc(r.room)}</div><div class="meta">${live?'<span class="nowpill">Now</span>':''}<span class="tag${cls?' cls':''}">${esc(r.kind||'Study room')}</span>${Number(cap[r.room])>0?`<span>Fits ${esc(cap[r.room])}</span>`:''}${r.note?`<span>${esc(r.note)}</span>`:''}</div></div></li>`);
+  if(mins(r.end)>mins(cur)) cur=r.end;
+ }
+ list.innerHTML=out.join('')||'<li class="empty">No rooms booked this day.</li>';
+}
+$('days').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;sel=b.dataset.k;render()});
+document.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key)||!e.target.closest?.('#days'))return;const ks=allKeys(),i=ks.indexOf(sel),j=i+(e.key==='ArrowRight'?1:-1);if(ks[j]){sel=ks[j];render();const b=$('days').querySelector(`[data-k="${sel}"]`);b?.focus();b?.scrollIntoView({inline:'nearest',block:'nearest'})}});
+setInterval(()=>{if(sel===todayKey())render()},60000);
+render();
+
+/* data */
+async function getJSON(f){const r=await fetch(f+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(f);return r.json()}
+async function load(){
+ try{
+  const [rj,mj,cj]=await Promise.all([getJSON('rooms.json'),getJSON('manual.json').catch(()=>({})),getJSON('capacity.json').catch(()=>({}))]);
+  days={};for(const [k,v] of Object.entries(rj.days||{}))days[k]={rooms:v};
+  manual={};for(const [k,v] of Object.entries(mj||{}))manual[k]={rooms:v};
+  cap=cj||{};$('upd').textContent='';render();
+ }catch(e){if(!Object.keys(days).length)$('upd').textContent='Couldn’t load the rooms. Pull down to refresh.'}
+}
+getJSON('site.json').then(j=>{const u=j&&j.requestFormUrl;if(typeof u==='string'&&/^https:\/\//.test(u)){const a=$('formlink');a.href=u;a.removeAttribute('aria-disabled');a.textContent='Open the request form';a.target='_blank';a.rel='noopener'}}).catch(()=>{});
+load();setInterval(load,5*60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+{
+ "updatedAt": "2026-12-09T01:58:00Z",
+ "days": {
+  "2026-12-09": [
+   {
+    "room": "3300C",
+    "start": "08:00",
+    "end": "11:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "5220",
+    "start": "11:00",
+    "end": "14:00",
+    "kind": "Classroom"
+   },
+   {
+    "room": "2400B",
+    "start": "11:00",
+    "end": "14:00",
+    "kind": "Booth"
+   },
+   {
+    "room": "2076",
+    "start": "17:00",
+    "end": "20:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "2103",
+    "start": "20:00",
+    "end": "23:00",
+    "kind": "Study room"
+   }
+  ],
+  "2026-12-10": [
+   {
+    "room": "3300B",
+    "start": "08:00",
+    "end": "11:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "2400B",
+    "start": "11:00",
+    "end": "14:00",
+    "kind": "Booth"
+   },
+   {
+    "room": "5220",
+    "start": "14:00",
+    "end": "17:00",
+    "kind": "Classroom"
+   },
+   {
+    "room": "2130S",
+    "start": "17:00",
+    "end": "20:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "2101",
+    "start": "20:00",
+    "end": "23:00",
+    "kind": "Study room"
+   }
+  ],
+  "2026-12-11": [
+   {
+    "room": "3300C",
+    "start": "08:00",
+    "end": "11:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "1110",
+    "start": "11:00",
+    "end": "14:00",
+    "kind": "Classroom"
+   },
+   {
+    "room": "2103",
+    "start": "17:00",
+    "end": "20:00",
+    "kind": "Study room"
+   }
+  ],
+  "2026-12-13": [
+   {
+    "room": "2101",
+    "start": "11:00",
+    "end": "14:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "2101",
+    "start": "14:10",
+    "end": "17:00",
+    "kind": "Study room"
+   }
+  ],
+  "2026-12-14": [
+   {
+    "room": "3300C",
+    "start": "08:00",
+    "end": "11:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "1110",
+    "start": "11:00",
+    "end": "14:00",
+    "kind": "Classroom"
+   },
+   {
+    "room": "2130U",
+    "start": "14:00",
+    "end": "15:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "2130E",
+    "start": "15:00",
+    "end": "17:00",
+    "kind": "Study room"
+   }
+  ],
+  "2026-12-15": [
+   {
+    "room": "2130P",
+    "start": "08:00",
+    "end": "11:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "1110",
+    "start": "11:00",
+    "end": "14:00",
+    "kind": "Classroom"
+   },
+   {
+    "room": "2130M",
+    "start": "14:00",
+    "end": "15:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "2076",
+    "start": "15:00",
+    "end": "17:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "2103",
+    "start": "17:00",
+    "end": "20:00",
+    "kind": "Study room"
+   }
+  ],
+  "2026-12-16": [
+   {
+    "room": "3300A",
+    "start": "08:00",
+    "end": "11:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "1110",
+    "start": "11:00",
+    "end": "14:00",
+    "kind": "Classroom"
+   },
+   {
+    "room": "2130M",
+    "start": "14:00",
+    "end": "20:00",
+    "kind": "Study room"
+   }
+  ],
+  "2026-12-17": [
+   {
+    "room": "3300C",
+    "start": "08:00",
+    "end": "11:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "1110",
+    "start": "11:00",
+    "end": "13:00",
+    "kind": "Classroom"
+   },
+   {
+    "room": "2130U",
+    "start": "14:00",
+    "end": "20:00",
+    "kind": "Study room"
+   }
+  ],
+  "2026-12-18": [
+   {
+    "room": "3300C",
+    "start": "08:00",
+    "end": "11:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "1110",
+    "start": "11:00",
+    "end": "14:00",
+    "kind": "Classroom"
+   }
+  ]
+ }
+}
