@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T01:58:00Z",
+ "updatedAt": "2026-12-09T20:05:23Z",
  "days": {
   "2026-12-09": [
    {
@@ -9,16 +9,16 @@
     "kind": "Study room"
    },
    {
-    "room": "5220",
-    "start": "11:00",
-    "end": "14:00",
-    "kind": "Classroom"
-   },
-   {
     "room": "2400B",
     "start": "11:00",
     "end": "14:00",
     "kind": "Booth"
+   },
+   {
+    "room": "5220",
+    "start": "11:00",
+    "end": "14:00",
+    "kind": "Classroom"
    },
    {
     "room": "2400C",
