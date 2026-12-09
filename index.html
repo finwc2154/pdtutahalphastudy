@@ -27,7 +27,8 @@ header{background:var(--navy);color:#fff;padding:26px max(5vw,16px) 0}
 header .in,.wrap{max-width:760px;margin:0 auto}
 h1{font:700 clamp(30px,6vw,44px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0;text-wrap:balance}
 h1 em{font-style:italic;font-weight:400;color:#cfe2ff}
-.sub{margin:8px 0 0;color:#b9c8dc;font-size:15px}
+.announce{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:#16365c;border:1px solid #2f5f96;color:#fff;font-size:15px;font-weight:500}
+.announce[hidden]{display:none}
 .tabs{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
 .tabs a{flex:none;color:#c6d6ea;text-decoration:none;font-weight:600;font-size:15px;padding:12px 14px;border-bottom:3px solid transparent;min-height:44px}
 .tabs a[aria-current=page]{color:#fff;border-color:#8fc0ff}
@@ -92,7 +93,7 @@ button.go:disabled{opacity:.6;cursor:default}
 <body>
 <header><div class="in">
  <h1>Study Rooms <em>· Phi Delt</em></h1>
- <p class="sub">Where the chapter is studying, by day.</p>
+ <p class="announce" id="announce" role="status" hidden></p>
  <nav class="tabs" aria-label="Sections">
   <a href="#rooms" data-tab="rooms">Rooms</a>
   <a href="#request" data-tab="request">Request a room</a>
@@ -152,8 +153,8 @@ window.addEventListener('hashchange',showTab);showTab();
 
 /* rooms board */
 function roomsFor(k){
- const a=(days[k]?.rooms||[]).concat(manual[k]?.rooms||[]);
- return a.filter(r=>r&&/^\d\d:\d\d$/.test(r.start)&&/^\d\d:\d\d$/.test(r.end)).sort((x,y)=>mins(x.start)-mins(y.start)||mins(x.end)-mins(y.end));
+ const a=(manual[k]?.rooms||[]).map(r=>({...r,_m:1})).concat(days[k]?.rooms||[]);
+ return a.filter(r=>r&&/^\d\d:\d\d$/.test(r.start)&&/^\d\d:\d\d$/.test(r.end)).sort((x,y)=>mins(x.start)-mins(y.start)||(y._m||0)-(x._m||0)||mins(x.end)-mins(y.end));
 }
 function allKeys(){const t=todayKey();return [...new Set([...Object.keys(days),...Object.keys(manual)])].filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&k>=t).sort()}
 function renderDays(){
@@ -191,7 +192,7 @@ async function load(){
   cap=cj||{};$('upd').textContent='';render();
  }catch(e){if(!Object.keys(days).length)$('upd').textContent='Couldn’t load the rooms. Pull down to refresh.'}
 }
-getJSON('site.json').then(j=>{const u=j&&j.requestFormUrl;if(typeof u==='string'&&/^https:\/\//.test(u)){const a=$('formlink');a.href=u;a.removeAttribute('aria-disabled');a.textContent='Open the request form';a.target='_blank';a.rel='noopener'}}).catch(()=>{});
+getJSON('site.json').then(j=>{const n=j&&j.announcement,b=$('announce');if(typeof n==='string'&&n.trim()){b.textContent=n.trim();b.hidden=false}const u=j&&j.requestFormUrl;if(typeof u==='string'&&/^https:\/\//.test(u)){const a=$('formlink');a.href=u;a.removeAttribute('aria-disabled');a.textContent='Open the request form';a.target='_blank';a.rel='noopener'}}).catch(()=>{});
 load();setInterval(load,5*60e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 }
