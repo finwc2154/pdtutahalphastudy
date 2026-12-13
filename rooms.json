@@ -1,58 +1,6 @@
 {
- "updatedAt": "2026-12-10T17:12:49Z",
+ "updatedAt": "2026-12-13T20:55:15Z",
  "days": {
-  "2026-12-10": [
-   {
-    "room": "3300B",
-    "start": "08:00",
-    "end": "11:00",
-    "kind": "Study room"
-   },
-   {
-    "room": "2400B",
-    "start": "11:00",
-    "end": "14:00",
-    "kind": "Booth"
-   },
-   {
-    "room": "5220",
-    "start": "14:00",
-    "end": "17:00",
-    "kind": "Classroom"
-   },
-   {
-    "room": "2130S",
-    "start": "17:00",
-    "end": "20:00",
-    "kind": "Study room"
-   },
-   {
-    "room": "2101",
-    "start": "20:00",
-    "end": "23:00",
-    "kind": "Study room"
-   }
-  ],
-  "2026-12-11": [
-   {
-    "room": "3300C",
-    "start": "08:00",
-    "end": "11:00",
-    "kind": "Study room"
-   },
-   {
-    "room": "1110",
-    "start": "11:00",
-    "end": "14:00",
-    "kind": "Classroom"
-   },
-   {
-    "room": "2103",
-    "start": "17:00",
-    "end": "20:00",
-    "kind": "Study room"
-   }
-  ],
   "2026-12-13": [
    {
     "room": "2101",
@@ -60,6 +8,12 @@
     "end": "17:00",
     "kind": "Study room",
     "redzone": true
+   },
+   {
+    "room": "2130K",
+    "start": "18:00",
+    "end": "18:30",
+    "kind": "Study room"
    }
   ],
   "2026-12-14": [
@@ -85,6 +39,12 @@
     "room": "2130E",
     "start": "15:00",
     "end": "17:00",
+    "kind": "Study room"
+   },
+   {
+    "room": "2130C",
+    "start": "19:00",
+    "end": "20:00",
     "kind": "Study room"
    }
   ],
