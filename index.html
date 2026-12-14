@@ -187,13 +187,26 @@ setInterval(()=>{if(sel===todayKey())render()},60000);
 render();
 
 /* data */
-async function getJSON(f){const r=await fetch(f+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(f);return r.json()}
-async function load(){
- try{
-  const [rj,mj,cj]=await Promise.all([getJSON('rooms.json'),getJSON('manual.json').catch(()=>({})),getJSON('capacity.json').catch(()=>({}))]);
+/* Each file is tried from GitHub Pages, then straight from the repo, then a CDN copy; the last good copy is kept in this browser, so a bad publish or a missed refresh never blanks the page. */
+const SRC=[f=>f+'?t='+Date.now(),f=>'https://raw.githubusercontent.com/finwc2154/pdtutahalphastudy/main/'+f+'?t='+Date.now(),f=>'https://cdn.jsdelivr.net/gh/finwc2154/pdtutahalphastudy@main/'+f];
+const isObj=j=>!!j&&typeof j==='object';
+async function fetchJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(u);const t=await r.text();if(!t.trim())throw new Error('empty');return JSON.parse(t)}
+function saved(f){try{const c=localStorage.getItem('pdt:'+f);return c?JSON.parse(c):null}catch(e){return null}}
+async function getJSON(f,ok=isObj){for(const s of SRC){try{const j=await fetchJSON(s(f));if(ok(j)){try{localStorage.setItem('pdt:'+f,JSON.stringify(j))}catch(e){}return j}}catch(e){}}const c=saved(f);if(ok(c))return c;throw new Error(f)}
+const roomsOK=j=>isObj(j)&&isObj(j.days);
+function apply(rj,mj,cj){
   days={};for(const [k,v] of Object.entries(rj.days||{}))days[k]={rooms:v};
   manual={};for(const [k,v] of Object.entries(mj||{}))manual[k]={rooms:v};
-  cap=cj||{};$('upd').textContent='';render();
+  cap=cj||{};
+  const t=Date.parse(rj.updatedAt||'');
+  $('upd').textContent=(t&&Date.now()-t>36*3600e3)?'Rooms last checked '+new Date(t).toLocaleDateString([], {weekday:'short',month:'numeric',day:'numeric'})+'. Newer bookings may not show yet.':'';
+  render();
+}
+async function load(){
+ if(!Object.keys(days).length){const r=saved('rooms.json');if(roomsOK(r))apply(r,saved('manual.json'),saved('capacity.json'))}
+ try{
+  const [rj,mj,cj]=await Promise.all([getJSON('rooms.json',roomsOK),getJSON('manual.json').catch(()=>saved('manual.json')||({})),getJSON('capacity.json').catch(()=>saved('capacity.json')||({}))]);
+  apply(rj,mj,cj);
  }catch(e){if(!Object.keys(days).length)$('upd').textContent='Couldn’t load the rooms. Pull down to refresh.'}
 }
 getJSON('site.json').then(j=>{const n=j&&j.announcement,b=$('announce');if(typeof n==='string'&&n.trim()){b.textContent=n.trim();b.hidden=false}const u=j&&j.requestFormUrl;if(typeof u==='string'&&/^https:\/\//.test(u)){const a=$('formlink');a.href=u;a.removeAttribute('aria-disabled');a.textContent='Open the request form';a.target='_blank';a.rel='noopener'}}).catch(()=>{});
