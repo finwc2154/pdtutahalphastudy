@@ -17,12 +17,12 @@
 :root{
  color-scheme:light dark;
  --bg:#fff;--soft:#f4f5f7;--ink:#111418;--mute:#646b75;--line:#e4e6ea;
- --blue:#1c4b8c;--blue-ink:#1c4b8c;--blue-soft:#eaf0f8;--red:#c8102e;--past:.5;
+ --blue:#1c4b8c;--blue-ink:#1c4b8c;--blue-soft:#eaf0f8;--red:#c8102e;--ok:#1d7a46;--past:.5;
  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
  --bg:#0b0d10;--soft:#15181d;--ink:#eceef1;--mute:#98a0aa;--line:#23272e;
- --blue:#2f6fd0;--blue-ink:#7fb0ff;--blue-soft:#14233a;--red:#ff4d5e;
+ --blue:#2f6fd0;--blue-ink:#7fb0ff;--blue-soft:#14233a;--red:#ff4d5e;--ok:#6fd49b;
 }}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -87,6 +87,9 @@ ul.list{list-style:none;margin:0;padding:0}
 .flag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1}
 .flag.is-now{color:var(--blue-ink)}
 .flag.is-rz{color:var(--red)}
+.flag.is-open{color:var(--ok)}
+.free{font-size:13.5px;color:var(--ok);margin-top:4px}
+.free span{color:var(--mute)}
 .row.rz::before{content:"";position:absolute;left:-12px;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--red)}
 .row.live .time b{color:var(--blue-ink)}
 .row.past{opacity:var(--past)}
@@ -166,7 +169,9 @@ const fmt=hm=>{let [h,m]=hm.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%
 const mins=hm=>{const [h,m]=hm.split(':').map(Number);return h*60+m};
 const ORD=['','1st','2nd','3rd','4th','5th','6th'];
 const floorOf=room=>{const m=/^(\d)\d{3}/.exec(String(room||''));return m&&ORD[m[1]]?ORD[m[1]]+' floor':''};
-let days={},manual={},cap={},sel=null,loaded=false;
+let days={},manual={},cap={},sel=null,loaded=false,checked='';
+const freeEnd=r=>/class/i.test(r.kind||'')&&/^\d\d:\d\d$/.test(r.freeUntil||'')&&mins(r.freeUntil)>mins(r.end)?r.freeUntil:null;
+const freeWhen=r=>r.toClose===true?'for the rest of the day':'until '+fmt(freeEnd(r));
 
 /* tabs */
 function showTab(){
@@ -203,7 +208,7 @@ const CAL='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="c
 /* now bar */
 function nowState(){
  const t=todayKey(),n=mins(nowHM()),rs=roomsFor(t);
- const live=rs.filter(r=>n>=mins(r.start)&&n<mins(r.end));
+ const live=rs.filter(r=>n>=mins(r.start)&&n<mins(freeEnd(r)||r.end));
  const nextToday=rs.find(r=>mins(r.start)>n);
  if(nextToday)return {live,next:{k:t,r:nextToday}};
  const k=keysWithRooms().find(x=>x>t);
@@ -216,7 +221,8 @@ function renderNow(){
  if(!live.length&&!next){el.hidden=true;return}
  el.hidden=false;el.classList.toggle('on',live.length>0);
  if(live.length){
-  el.innerHTML='<span class="lbl">Open now</span>'+live.map(r=>`<span class="big">${esc(r.room)} <span style="font-weight:500;color:var(--mute)">until ${esc(fmt(r.end))}</span></span><span class="sub">${esc([floorOf(r.room),r.redzone===true?'Red Zone':''].filter(Boolean).join(' · ')||'Marriott Library')}</span>`).join('');
+  const n2=mins(nowHM());
+  el.innerHTML='<span class="lbl">Open now</span>'+live.map(r=>{const ext=n2>=mins(r.end);return `<span class="big">${esc(r.room)} <span style="font-weight:500;color:var(--mute)">${ext?'free '+esc(freeWhen(r)):'until '+esc(fmt(r.end))}</span></span><span class="sub">${esc([floorOf(r.room),r.redzone===true?'Red Zone':'',ext?'No one booked after us'+(checked?', as of '+checked:''):''].filter(Boolean).join(' · ')||'Marriott Library')}</span>`}).join('');
   return;
  }
  const {k,r}=next,isT=k===t;
@@ -230,10 +236,10 @@ function renderWeek(){
  $('week').innerHTML=ks.map(k=>{const n=roomsFor(k).length;return `<button type="button" data-k="${k}" class="${has.has(k)?'has':''}${k===t?' today':''}" aria-pressed="${k===sel}" aria-label="${esc(dayName(k,{weekday:'long',month:'long',day:'numeric'}))}, ${n} room${n===1?'':'s'}"><span class="dw">${esc(dayName(k,{weekday:'short'}))}</span><span class="dn">${parseKey(k).getDate()}</span><span class="dot"></span></button>`}).join('');
 }
 function row(k,r,i,isToday,n){
- const live=isToday&&n>=mins(r.start)&&n<mins(r.end),past=isToday&&n>=mins(r.end);
+ const fe=freeEnd(r),live=isToday&&n>=mins(r.start)&&n<mins(r.end),inFree=isToday&&fe&&n>=mins(r.end)&&n<mins(fe),past=isToday&&n>=mins(fe||r.end);
  const meta=[floorOf(r.room),Number(cap[r.room])>0?'Fits '+cap[r.room]:'',r.kind||'Study room',r.note||''].filter(Boolean).map(esc).join(' · ');
  const cal=past?'<span></span>':`<details class="cal"><summary aria-label="Add ${esc(r.room)} to your calendar">${CAL}</summary><div class="menu"><p>Add to calendar</p><button type="button" data-ics="${i}">Apple Calendar</button><a href="${esc(gcalUrl(k,r))}" target="_blank" rel="noopener">Google Calendar</a></div></details>`;
- return `<li class="row${live?' live':''}${past?' past':''}${r.redzone===true?' rz':''}"><div class="time"><b>${esc(fmt(r.start))}</b><span>to ${esc(fmt(r.end))}</span></div><div><div class="room">${esc(r.room)}${live?'<span class="flag is-now">Now</span>':''}${r.redzone===true?'<span class="flag is-rz">Red Zone</span>':''}</div><div class="meta">${meta}</div></div>${cal}</li>`;
+ return `<li class="row${live?' live':''}${past?' past':''}${r.redzone===true?' rz':''}"><div class="time"><b>${esc(fmt(r.start))}</b><span>to ${esc(fmt(r.end))}</span></div><div><div class="room">${esc(r.room)}${live?'<span class="flag is-now">Now</span>':''}${r.redzone===true?'<span class="flag is-rz">Red Zone</span>':''}${inFree?'<span class="flag is-open">Still open</span>':''}</div><div class="meta">${meta}</div>${fe?`<div class="free">No one’s booked after us ${esc(freeWhen(r))}, so we can likely stay.${checked?` <span>As of the ${esc(checked)} check.</span>`:''}</div>`:''}</div>${cal}</li>`;
 }
 function render(){
  renderNow();renderWeek();
@@ -275,6 +281,7 @@ function apply(rj,mj,cj){
  manual={};for(const [k,v] of Object.entries(mj||{}))if(Array.isArray(v))manual[k]=v;
  cap=isObj(cj)?cj:{};loaded=true;
  $('upd').textContent=updatedText(rj.updatedAt);
+ {const t=Date.parse(rj.updatedAt||''),d=new Date(t);checked=!t?'':keyOf(d)===todayKey()?d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toLowerCase():d.toLocaleDateString('en-US',{weekday:'short'})+' '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toLowerCase();}
  render();
 }
 async function load(){
