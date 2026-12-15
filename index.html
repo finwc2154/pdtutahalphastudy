@@ -165,7 +165,7 @@ const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinute
 const parseKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const addDays=(k,n)=>{const d=parseKey(k);d.setDate(d.getDate()+n);return keyOf(d)};
 const dayName=(k,o)=>parseKey(k).toLocaleDateString('en-US',o);
-const fmt=hm=>{let [h,m]=hm.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return h+(m?':'+pad(m):'')+' '+ap};
+const fmt=hm=>{let [h,m]=hm.split(':').map(Number);if(h>=24&&!m)return 'midnight';const ap=h>=12?'pm':'am';h=h%12||12;return h+(m?':'+pad(m):'')+' '+ap};
 const mins=hm=>{const [h,m]=hm.split(':').map(Number);return h*60+m};
 const ORD=['','1st','2nd','3rd','4th','5th','6th'];
 const floorOf=room=>{const m=/^(\d)\d{3}/.exec(String(room||''));return m&&ORD[m[1]]?ORD[m[1]]+' floor':''};

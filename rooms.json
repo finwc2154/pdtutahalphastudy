@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T18:18:59Z",
+ "updatedAt": "2026-12-15T05:23:11Z",
  "days": {
   "2026-12-14": [
    {
@@ -12,7 +12,9 @@
     "room": "1110",
     "start": "11:00",
     "end": "14:00",
-    "kind": "Classroom"
+    "kind": "Classroom",
+    "freeUntil": "24:00",
+    "toClose": true
    },
    {
     "room": "2130U",
@@ -44,7 +46,9 @@
     "room": "1110",
     "start": "11:00",
     "end": "14:00",
-    "kind": "Classroom"
+    "kind": "Classroom",
+    "freeUntil": "24:00",
+    "toClose": true
    },
    {
     "room": "2130M",
@@ -76,7 +80,8 @@
     "room": "1110",
     "start": "11:00",
     "end": "14:00",
-    "kind": "Classroom"
+    "kind": "Classroom",
+    "freeUntil": "16:30"
    },
    {
     "room": "2130M",
@@ -116,7 +121,9 @@
     "room": "1110",
     "start": "11:00",
     "end": "14:00",
-    "kind": "Classroom"
+    "kind": "Classroom",
+    "freeUntil": "24:00",
+    "toClose": true
    },
    {
     "room": "3300C",
