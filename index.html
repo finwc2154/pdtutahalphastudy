@@ -2,214 +2,292 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d2440">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Where Phi Delta Theta, Utah Alpha has study rooms booked in the Marriott Library.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PDT Study">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
 <title>PDT Study Rooms</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: brotherly, quick to read on a phone between classes
-   IDEA: a departure board for study hours, one day per board
-   PICTURE: the day's schedule itself, big hanging times down the left
-   COLOUR and TYPE: chapter navy + white, azure accent; Libre Caslon titles, Inter body
-   LAYOUT: title, tabs, day chips, the board; request form in one calm column */
-:root{color-scheme:light dark;
- --bg:light-dark(#f4f6fa,#0a1626);--panel:light-dark(#ffffff,#102238);--ink:light-dark(#0c1b2e,#eef3fa);
- --mute:light-dark(#5a6b80,#9fb0c6);--line:light-dark(#dde3ec,#22364f);--navy:#0d2440;--azure:light-dark(#1f6fd1,#5aa2ff);
- --now:light-dark(#e8f1ff,#16345a);--gap:light-dark(#fbf3e6,#2a2414);--gapink:light-dark(#8a5a12,#e6c27a);--ok:light-dark(#1d7a46,#6fd49b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--navy);color:#fff;padding:26px max(5vw,16px) 0}
-header .in,.wrap{max-width:760px;margin:0 auto}
-h1{font:700 clamp(30px,6vw,44px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0;text-wrap:balance}
-h1 em{font-style:italic;font-weight:400;color:#cfe2ff}
-.announce{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:#16365c;border:1px solid #2f5f96;color:#fff;font-size:15px;font-weight:500}
-.announce[hidden]{display:none}
-.tabs{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
-.tabs a{flex:none;color:#c6d6ea;text-decoration:none;font-weight:600;font-size:15px;padding:12px 14px;border-bottom:3px solid transparent;min-height:44px}
-.tabs a[aria-current=page]{color:#fff;border-color:#8fc0ff}
-.tabs a:focus-visible{outline:3px solid #8fc0ff;outline-offset:-3px}
-.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px max(5vw,16px);background:var(--navy);border-top:1px solid #1d3a5e}
-.days button{flex:none;scroll-snap-align:start;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid #33557f;background:transparent;color:#dbe7f6;font:500 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}
-.days button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
-.days button:focus-visible{outline:3px solid #8fc0ff;outline-offset:2px}
-.days button small{display:block;font-size:12px;opacity:.75;line-height:1.1}
-.wrap{padding:22px max(5vw,16px) 40px}
+:root{
+ color-scheme:light dark;
+ --bg:#fff;--soft:#f4f5f7;--ink:#111418;--mute:#646b75;--line:#e4e6ea;
+ --blue:#1c4b8c;--blue-ink:#1c4b8c;--blue-soft:#eaf0f8;--red:#c8102e;--past:.5;
+ --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#0b0d10;--soft:#15181d;--ink:#eceef1;--mute:#98a0aa;--line:#23272e;
+ --blue:#2f6fd0;--blue-ink:#7fb0ff;--blue-soft:#14233a;--red:#ff4d5e;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--blue-ink)}
+button{font:inherit;color:inherit}
+.in{max-width:640px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.mark{width:32px;height:32px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:.02em}
+.brand b{display:block;font-size:16px;font-weight:650;line-height:1.15}
+.brand small{display:block;font-size:12.5px;color:var(--mute);line-height:1.2}
+nav.tabs{display:flex;gap:22px}
+nav.tabs a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;padding:19px 0 17px;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+@media (max-width:560px){.bar{padding-top:10px}nav.tabs{width:100%;gap:24px}nav.tabs a{padding:10px 0 11px}}
+
+.note{background:var(--soft);border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.note .in{padding-top:10px;padding-bottom:10px}
+.note[hidden]{display:none}
+
+main.in{padding-top:22px;padding-bottom:56px}
 section[hidden]{display:none}
-.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-h2{font:700 26px/1.1 "Libre Caslon Text",Georgia,serif;margin:0}
-.count{color:var(--mute);font-size:14px}
-ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-li.slot{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.t{font:600 22px/1.1 Inter,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-.t span{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:4px}
-.room{font:700 22px/1.15 "Libre Caslon Text",Georgia,serif}
-.meta{color:var(--mute);font-size:15px;margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tag{font-size:13px;padding:2px 9px;border-radius:999px;background:light-dark(#e9eef6,#1b3250);color:var(--ink)}
-.tag.cls{background:light-dark(#dcebff,#173d6b)}
-li.rz{background:linear-gradient(135deg,#a50d12,#6e0609);border-color:#d50a0a;color:#fff;box-shadow:0 0 0 1px #d50a0a}
-li.rz .t span,li.rz .meta{color:#ffd9d9}
-li.rz .tag{background:rgba(255,255,255,.16);color:#fff}
-.rzpill{font:800 12px Inter,sans-serif;letter-spacing:.08em;color:#a50d12;background:#fff;padding:2px 8px;border-radius:999px}
-li.now{background:var(--now);border-color:var(--azure);box-shadow:0 0 0 1px var(--azure)}
-.nowpill{font:600 12px Inter,sans-serif;color:#fff;background:var(--azure);padding:2px 8px;border-radius:999px}
-li.gap{background:var(--gap);border:1px dashed light-dark(#e2c48f,#6b5627);color:var(--gapink)}
-li.gap .room{font:600 17px Inter,sans-serif}
-.empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--mute)}
-.foot{margin-top:22px;color:var(--mute);font-size:14px}
-.warn{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--gap);color:var(--gapink);font-size:15px}
-.warn[hidden]{display:none}
-.lead{color:var(--mute);margin:8px 0 18px;max-width:60ch}
-form{display:grid;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
-.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-label{display:grid;gap:6px;font-weight:600;font-size:15px}
-label small{font-weight:400;color:var(--mute)}
-input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
-textarea{min-height:88px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--azure);outline-offset:1px}
-a.go,button.go{display:inline-flex;align-items:center;text-decoration:none;justify-self:start;min-height:44px;padding:10px 22px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
-:root[data-theme=dark] a.go,button.go{display:inline-flex;align-items:center;text-decoration:none;background:#2c6fc4}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) a.go,button.go{display:inline-flex;align-items:center;text-decoration:none;background:#2c6fc4}}
-button.go:disabled{opacity:.6;cursor:default}
-.msg{font-size:15px;min-height:1.5em;margin:0}
-.msg.ok{color:var(--ok)}.msg.bad{color:var(--gapink)}
-.mine{margin-top:26px}
-.mine h3{font:700 20px "Libre Caslon Text",Georgia,serif;margin:0 0 10px}
-.req{display:flex;justify-content:space-between;gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.req b{display:block}.req p{margin:2px 0 0;color:var(--mute);font-size:14px}
-.req button{flex:none;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
-.status{font-size:13px;padding:2px 9px;border-radius:999px;background:light-dark(#e9eef6,#1b3250);margin-left:6px;font-weight:500}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
-.card .big{font:700 28px/1.15 "Libre Caslon Text",Georgia,serif;margin:0}
-.card .role{color:var(--mute);margin:4px 0 16px}
-.card .num{font:600 24px Inter,sans-serif;white-space:nowrap}
-.card a{color:var(--azure)}
-.card a.go{color:#fff;margin-top:4px}
-.card a.go[aria-disabled=true]{opacity:.6;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){li.slot{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
-@media(max-width:520px){.row2{grid-template-columns:minmax(0,1fr)}li.slot{grid-template-columns:4.7em minmax(0,1fr);gap:10px;padding:12px}.t{font-size:19px}.room{font-size:20px}}
+
+/* now bar */
+.now{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:22px;display:grid;gap:2px}
+.now[hidden]{display:none}
+.now .lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:7px}
+.now.on .lbl{color:var(--blue-ink)}
+.now.on .lbl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue-ink)}
+.now .big{font-size:19px;font-weight:650}
+.now .sub{font-size:14px;color:var(--mute)}
+
+/* week strip */
+.week{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -6px 18px;padding:0 6px}
+.week::-webkit-scrollbar{display:none}
+.week button{flex:1 0 44px;max-width:64px;background:none;border:0;padding:6px 0 8px;border-radius:10px;cursor:pointer;display:grid;justify-items:center;gap:4px}
+.week .dw{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.week .dn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:550;font-variant-numeric:tabular-nums}
+.week .dot{width:5px;height:5px;border-radius:50%;background:transparent}
+.week .has .dot{background:var(--mute)}
+.week .today .dn{color:var(--blue-ink);font-weight:700}
+.week [aria-pressed=true] .dn{background:var(--ink);color:var(--bg)}
+.week [aria-pressed=true].today .dn{background:var(--blue);color:#fff}
+.week button:not(.has):not([aria-pressed=true]) .dn{color:var(--mute)}
+.week button:focus-visible{outline:2px solid var(--blue-ink);outline-offset:1px}
+
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h1,h2{margin:0;font-size:21px;font-weight:650;letter-spacing:-.01em}
+.count{font-size:14px;color:var(--mute);white-space:nowrap}
+
+/* list */
+ul.list{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line);position:relative}
+.time b{display:block;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.time span{display:block;font-size:13.5px;color:var(--mute);white-space:nowrap}
+.room{font-size:19px;font-weight:650;letter-spacing:-.005em;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.meta{font-size:14px;color:var(--mute);margin-top:1px}
+.flag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.flag.is-now{color:var(--blue-ink)}
+.flag.is-rz{color:var(--red)}
+.row.rz::before{content:"";position:absolute;left:-12px;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--red)}
+.row.live .time b{color:var(--blue-ink)}
+.row.past{opacity:var(--past)}
+.empty{padding:28px 0;color:var(--mute)}
+
+/* add to calendar */
+details.cal{position:relative}
+details.cal summary{list-style:none;width:38px;height:38px;display:grid;place-items:center;border-radius:9px;color:var(--mute);cursor:pointer}
+details.cal summary::-webkit-details-marker{display:none}
+details.cal summary:hover,details.cal[open] summary{background:var(--soft);color:var(--ink)}
+details.cal summary:focus-visible{outline:2px solid var(--blue-ink)}
+.menu{position:absolute;right:0;top:42px;z-index:3;min-width:190px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;display:grid}
+.menu p{margin:4px 10px 6px;font-size:12px;color:var(--mute)}
+.menu a,.menu button{display:block;text-align:left;background:none;border:0;padding:9px 10px;border-radius:7px;font-size:15px;color:var(--ink);text-decoration:none;cursor:pointer}
+.menu a:hover,.menu button:hover{background:var(--soft)}
+
+.foot{margin-top:18px;font-size:13.5px;color:var(--mute)}
+
+/* request / contact */
+.page h1{margin-bottom:8px}
+.page p{color:var(--mute);margin:0 0 18px;max-width:52ch}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:15.5px}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.person{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:18px}
+.person b{display:block;font-size:18px}
+.person span{color:var(--mute);font-size:14.5px}
+@media (max-width:420px){.in{padding:0 16px}.row{grid-template-columns:80px minmax(0,1fr) auto;gap:10px}.time span{font-size:13px}.row.rz::before{left:-9px}}
 </style>
 </head>
 <body>
-<header><div class="in">
- <h1>Study Rooms <em>· Phi Delt</em></h1>
- <p class="announce" id="announce" role="status" hidden></p>
- <nav class="tabs" aria-label="Sections">
-  <a href="#rooms" data-tab="rooms">Rooms</a>
-  <a href="#request" data-tab="request">Request a room</a>
-  <a href="#contact" data-tab="contact">Contact</a>
- </nav>
-</div></header>
-
-<section id="v-rooms">
- <nav class="days" id="days" aria-label="Days"></nav>
- <div class="wrap">
-   <div class="dayhead"><h2 id="dtitle">Loading…</h2><span class="count" id="dcount"></span></div>
-  <ol id="list"></ol>
-  <p class="foot" id="upd">Loading rooms…</p>
+<header>
+ <div class="in bar">
+  <a class="brand" href="#rooms"><span class="mark" aria-hidden="true">ΦΔΘ</span><span><b>Study Rooms</b><small>Phi Delta Theta · Utah Alpha</small></span></a>
+  <nav class="tabs" aria-label="Sections">
+   <a href="#rooms" data-tab="rooms">Rooms</a>
+   <a href="#request" data-tab="request">Request</a>
+   <a href="#contact" data-tab="contact">Contact</a>
+  </nav>
  </div>
-</section>
+</header>
+<div class="note" id="announce" hidden><div class="in" id="announceText" role="status"></div></div>
 
-<section id="v-request" hidden><div class="wrap">
- <h2>Request a room</h2>
- <p class="lead">Want a room at a different time, or in a different building? Send a request. Only Finley sees them, and the most-asked ones get booked first.</p>
- <div class="card">
-  <p style="margin:0 0 16px">Tell us the day, the time, the building, and how many people. It takes about 30 seconds.</p>
-  <a class="go" id="formlink" href="#request" aria-disabled="true">Request form coming soon</a>
- </div>
-</div></section>
+<main class="in">
+ <section id="v-rooms">
+  <div class="now" id="now" hidden></div>
+  <div class="week" id="week" role="group" aria-label="Choose a day"></div>
+  <div class="dayhead"><h2 id="dtitle">Loading…</h2><span class="count" id="dcount"></span></div>
+  <ul class="list" id="list"></ul>
+  <p class="foot" id="upd"></p>
+ </section>
 
-<section id="v-contact" hidden><div class="wrap">
- <div class="card">
-  <p class="big">Finley Clark</p>
-  <p class="role">Scholarship Chair, Phi Delta Theta</p>
-  <p class="lead" style="margin-bottom:0">Questions about study hours or rooms? Text Finley.</p>
- </div>
-</div></section>
+ <section id="v-request" class="page" hidden>
+  <h1>Request a room</h1>
+  <p>Need a room at another time or in another building? Send a request with the day, time, building and group size. Finley books the most-asked times first.</p>
+  <a class="btn" id="formlink" href="#request" aria-disabled="true">Request form coming soon</a>
+ </section>
+
+ <section id="v-contact" class="page" hidden>
+  <h1>Contact</h1>
+  <div class="person"><b>Finley Clark</b><span>Scholarship Chair</span></div>
+  <p>Questions about study hours or rooms? Text Finley.</p>
+ </section>
+</main>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DAY0='08:00',DAY1='23:00';
-let days={},manual={},cap={},sel=null;
 const pad=n=>String(n).padStart(2,'0');
-const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const todayKey=()=>keyOf(new Date());
 const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
 const parseKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
-const wk=k=>parseKey(k).toLocaleDateString('en-US',{weekday:'short'});
-const md=k=>{const d=parseKey(k);return (d.getMonth()+1)+'/'+d.getDate()};
-const longDay=k=>parseKey(k).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+const addDays=(k,n)=>{const d=parseKey(k);d.setDate(d.getDate()+n);return keyOf(d)};
+const dayName=(k,o)=>parseKey(k).toLocaleDateString('en-US',o);
 const fmt=hm=>{let [h,m]=hm.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return h+(m?':'+pad(m):'')+' '+ap};
 const mins=hm=>{const [h,m]=hm.split(':').map(Number);return h*60+m};
+const ORD=['','1st','2nd','3rd','4th','5th','6th'];
+const floorOf=room=>{const m=/^(\d)\d{3}/.exec(String(room||''));return m&&ORD[m[1]]?ORD[m[1]]+' floor':''};
+let days={},manual={},cap={},sel=null,loaded=false;
 
 /* tabs */
 function showTab(){
- const t=['rooms','request','contact'].includes(location.hash.slice(1))?location.hash.slice(1):'rooms';
- for(const n of ['rooms','request','contact']) $('v-'+n).hidden=n!==t;
- document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===t?'page':'false'));
+ const h=location.hash.slice(1),t=['rooms','request','contact'].includes(h)?h:'rooms';
+ for(const n of ['rooms','request','contact'])$('v-'+n).hidden=n!==t;
+ document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===t?'page':'false'));
 }
-window.addEventListener('hashchange',showTab);showTab();
+addEventListener('hashchange',showTab);showTab();
 
-/* rooms board */
+/* data helpers */
 function roomsFor(k){
- const a=(manual[k]?.rooms||[]).map(r=>({...r,_m:1})).concat(days[k]?.rooms||[]);
- return a.filter(r=>r&&/^\d\d:\d\d$/.test(r.start)&&/^\d\d:\d\d$/.test(r.end)).sort((x,y)=>mins(x.start)-mins(y.start)||(y._m||0)-(x._m||0)||mins(x.end)-mins(y.end));
+ const a=(manual[k]||[]).map(r=>({...r,_m:1})).concat(days[k]||[]);
+ return a.filter(r=>r&&r.room!=null&&/^\d\d:\d\d$/.test(r.start)&&/^\d\d:\d\d$/.test(r.end))
+  .sort((x,y)=>mins(x.start)-mins(y.start)||(y._m||0)-(x._m||0)||mins(x.end)-mins(y.end));
 }
-function allKeys(){const t=todayKey();return [...new Set([...Object.keys(days),...Object.keys(manual)])].filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&k>=t).sort()}
-function renderDays(){
- const keys=allKeys();if(!sel||!keys.includes(sel)) sel=keys[0]||null;const t=todayKey();
- $('days').innerHTML=keys.map(k=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k===sel}">${k===t?'Today':esc(wk(k))}<small>${esc(md(k))}</small></button>`).join('');
+function keysWithRooms(){const t=todayKey();return [...new Set([...Object.keys(days),...Object.keys(manual)])].filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&k>=t&&roomsFor(k).length).sort()}
+function stripKeys(){const t=todayKey(),ks=keysWithRooms(),last=ks.length?ks[ks.length-1]:t;const out=[];for(let k=t;k<=last||out.length<7;k=addDays(k,1)){out.push(k);if(out.length>21)break}return out}
+
+/* calendar */
+const stamp=(k,hm)=>k.replace(/-/g,'')+'T'+hm.replace(':','')+'00';
+function icsFor(k,r){
+ const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PDT Utah Alpha//Study Rooms//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+  'UID:pdt-'+stamp(k,r.start)+'-'+String(r.room).replace(/\W/g,'')+'@pdtutahalphastudy',
+  'DTSTAMP:'+now,'DTSTART;TZID=America/Denver:'+stamp(k,r.start),'DTEND;TZID=America/Denver:'+stamp(k,r.end),
+  'SUMMARY:Study room '+r.room,'LOCATION:Marriott Library\\, room '+r.room,'END:VEVENT','END:VCALENDAR'].join('\r\n');
 }
-function gapRow(a,b){return `<li class="slot gap"><div class="t">${esc(fmt(a))}<span>to ${esc(fmt(b))}</span></div><div><div class="room">No room booked</div><div class="meta">Send a request if you need one</div></div></li>`}
-function render(){
- renderDays();const list=$('list');
- if(!sel){$('dtitle').textContent='No bookings yet';$('dcount').textContent='';list.innerHTML='<li class="empty">Nothing is on the board yet. Check back after the next update.</li>';return}
- const rs=roomsFor(sel),isToday=sel===todayKey(),n=nowHM();
- $('dtitle').textContent=(isToday?'Today · ':'')+longDay(sel);
- $('dcount').textContent=rs.length+(rs.length===1?' room':' rooms');
- const out=[];let cur=DAY0;
- for(const r of rs){
-  const live=isToday&&mins(n)>=mins(r.start)&&mins(n)<mins(r.end);
-  const cls=/class/i.test(r.kind||'');
-  out.push(`<li class="slot${live?' now':''}${r.redzone===true?' rz':''}"><div class="t">${esc(fmt(r.start))}<span>to ${esc(fmt(r.end))}</span></div><div><div class="room">${esc(r.room)}</div><div class="meta">${r.redzone===true?'<span class="rzpill">RED ZONE</span>':''}${live?'<span class="nowpill">Now</span>':''}<span class="tag${cls?' cls':''}">${esc(r.kind||'Study room')}</span>${Number(cap[r.room])>0?`<span>Fits ${esc(cap[r.room])}</span>`:''}${r.note?`<span>${esc(r.note)}</span>`:''}</div></div></li>`);
-  if(mins(r.end)>mins(cur)) cur=r.end;
+function gcalUrl(k,r){
+ const p=new URLSearchParams({action:'TEMPLATE',text:'Study room '+r.room,dates:stamp(k,r.start)+'/'+stamp(k,r.end),ctz:'America/Denver',location:'Marriott Library, room '+r.room});
+ return 'https://calendar.google.com/calendar/render?'+p;
+}
+const CAL='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg>';
+
+/* now bar */
+function nowState(){
+ const t=todayKey(),n=mins(nowHM()),rs=roomsFor(t);
+ const live=rs.filter(r=>n>=mins(r.start)&&n<mins(r.end));
+ const nextToday=rs.find(r=>mins(r.start)>n);
+ if(nextToday)return {live,next:{k:t,r:nextToday}};
+ const k=keysWithRooms().find(x=>x>t);
+ return {live,next:k?{k,r:roomsFor(k)[0]}:null};
+}
+function inMins(hm){const d=mins(hm)-mins(nowHM());if(d<60)return 'in '+d+' min';const h=Math.floor(d/60),m=d%60;return 'in '+h+' hr'+(m?' '+m+' min':'')}
+function renderNow(){
+ const el=$('now');if(!loaded){el.hidden=true;return}
+ const {live,next}=nowState(),t=todayKey();
+ if(!live.length&&!next){el.hidden=true;return}
+ el.hidden=false;el.classList.toggle('on',live.length>0);
+ if(live.length){
+  el.innerHTML='<span class="lbl">Open now</span>'+live.map(r=>`<span class="big">${esc(r.room)} <span style="font-weight:500;color:var(--mute)">until ${esc(fmt(r.end))}</span></span><span class="sub">${esc([floorOf(r.room),r.redzone===true?'Red Zone':''].filter(Boolean).join(' · ')||'Marriott Library')}</span>`).join('');
+  return;
  }
- list.innerHTML=out.join('')||'<li class="empty">No rooms booked this day.</li>';
+ const {k,r}=next,isT=k===t;
+ el.innerHTML=`<span class="lbl">${isT?'Next room':'Done for today'}</span><span class="big">${esc(r.room)} <span style="font-weight:500;color:var(--mute)">${isT?'at '+esc(fmt(r.start)):(k===addDays(t,1)?'tomorrow':esc(dayName(k,{weekday:'long'})))+' at '+esc(fmt(r.start))}</span></span><span class="sub">${esc([isT&&mins(r.start)-mins(nowHM())<=180?inMins(r.start):'',floorOf(r.room)].filter(Boolean).join(' · ')||'Marriott Library')}</span>`;
 }
-$('days').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;sel=b.dataset.k;render()});
-document.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key)||!e.target.closest?.('#days'))return;const ks=allKeys(),i=ks.indexOf(sel),j=i+(e.key==='ArrowRight'?1:-1);if(ks[j]){sel=ks[j];render();const b=$('days').querySelector(`[data-k="${sel}"]`);b?.focus();b?.scrollIntoView({inline:'nearest',block:'nearest'})}});
-setInterval(()=>{if(sel===todayKey())render()},60000);
+
+/* week strip + list */
+function renderWeek(){
+ const ks=stripKeys(),t=todayKey(),has=new Set(keysWithRooms());
+ if(!sel||!ks.includes(sel))sel=has.has(t)||!has.size?t:[...has][0];
+ $('week').innerHTML=ks.map(k=>{const n=roomsFor(k).length;return `<button type="button" data-k="${k}" class="${has.has(k)?'has':''}${k===t?' today':''}" aria-pressed="${k===sel}" aria-label="${esc(dayName(k,{weekday:'long',month:'long',day:'numeric'}))}, ${n} room${n===1?'':'s'}"><span class="dw">${esc(dayName(k,{weekday:'short'}))}</span><span class="dn">${parseKey(k).getDate()}</span><span class="dot"></span></button>`}).join('');
+}
+function row(k,r,i,isToday,n){
+ const live=isToday&&n>=mins(r.start)&&n<mins(r.end),past=isToday&&n>=mins(r.end);
+ const meta=[floorOf(r.room),Number(cap[r.room])>0?'Fits '+cap[r.room]:'',r.kind||'Study room',r.note||''].filter(Boolean).map(esc).join(' · ');
+ const cal=past?'<span></span>':`<details class="cal"><summary aria-label="Add ${esc(r.room)} to your calendar">${CAL}</summary><div class="menu"><p>Add to calendar</p><button type="button" data-ics="${i}">Apple Calendar</button><a href="${esc(gcalUrl(k,r))}" target="_blank" rel="noopener">Google Calendar</a></div></details>`;
+ return `<li class="row${live?' live':''}${past?' past':''}${r.redzone===true?' rz':''}"><div class="time"><b>${esc(fmt(r.start))}</b><span>to ${esc(fmt(r.end))}</span></div><div><div class="room">${esc(r.room)}${live?'<span class="flag is-now">Now</span>':''}${r.redzone===true?'<span class="flag is-rz">Red Zone</span>':''}</div><div class="meta">${meta}</div></div>${cal}</li>`;
+}
+function render(){
+ renderNow();renderWeek();
+ const t=todayKey(),rs=roomsFor(sel),isToday=sel===t,n=mins(nowHM());
+ $('dtitle').textContent=isToday?'Today':dayName(sel,{weekday:'long',month:'long',day:'numeric'});
+ $('dcount').textContent=isToday?dayName(sel,{weekday:'long',month:'short',day:'numeric'})+' · '+rs.length+(rs.length===1?' room':' rooms'):rs.length+(rs.length===1?' room':' rooms');
+ if(!loaded){$('list').innerHTML='';$('dcount').textContent='';return}
+ $('list').innerHTML=rs.length?rs.map((r,i)=>row(sel,r,i,isToday,n)).join(''):`<li class="empty">${keysWithRooms().length?'No rooms booked for this day.':'No rooms are booked yet. Check back after the next update.'}</li>`;
+}
+$('week').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;sel=b.dataset.k;render()});
+$('week').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const ks=stripKeys(),j=ks.indexOf(sel)+(e.key==='ArrowRight'?1:-1);if(!ks[j])return;e.preventDefault();sel=ks[j];render();const b=$('week').querySelector(`[data-k="${sel}"]`);b?.focus();b?.scrollIntoView({inline:'nearest',block:'nearest'})});
+$('list').addEventListener('click',e=>{
+ const b=e.target.closest('[data-ics]');if(!b)return;
+ const r=roomsFor(sel)[+b.dataset.ics];if(!r)return;
+ const url=URL.createObjectURL(new Blob([icsFor(sel,r)],{type:'text/calendar'}));
+ const a=document.createElement('a');a.href=url;a.download='study-room-'+String(r.room).replace(/\W/g,'')+'-'+sel+'.ics';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);b.closest('details').open=false;
+});
+document.addEventListener('toggle',e=>{if(e.target.matches?.('details.cal')&&e.target.open)document.querySelectorAll('details.cal[open]').forEach(d=>{if(d!==e.target)d.open=false})},true);
+document.addEventListener('click',e=>{if(!e.target.closest('details.cal'))document.querySelectorAll('details.cal[open]').forEach(d=>d.open=false)});
+setInterval(()=>{if(!document.querySelector('details.cal[open]'))render()},60000);
 render();
 
-/* data */
-/* Each file is tried from GitHub Pages, then straight from the repo, then a CDN copy; the last good copy is kept in this browser, so a bad publish or a missed refresh never blanks the page. */
+/* data: GitHub Pages, then the repo, then a CDN copy; the last good copy stays in this browser */
 const SRC=[f=>f+'?t='+Date.now(),f=>'https://raw.githubusercontent.com/finwc2154/pdtutahalphastudy/main/'+f+'?t='+Date.now(),f=>'https://cdn.jsdelivr.net/gh/finwc2154/pdtutahalphastudy@main/'+f];
 const isObj=j=>!!j&&typeof j==='object';
 async function fetchJSON(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(u);const t=await r.text();if(!t.trim())throw new Error('empty');return JSON.parse(t)}
 function saved(f){try{const c=localStorage.getItem('pdt:'+f);return c?JSON.parse(c):null}catch(e){return null}}
 async function getJSON(f,ok=isObj){for(const s of SRC){try{const j=await fetchJSON(s(f));if(ok(j)){try{localStorage.setItem('pdt:'+f,JSON.stringify(j))}catch(e){}return j}}catch(e){}}const c=saved(f);if(ok(c))return c;throw new Error(f)}
 const roomsOK=j=>isObj(j)&&isObj(j.days);
+function updatedText(iso){
+ const t=Date.parse(iso||'');if(!t)return '';
+ const d=new Date(t),k=keyOf(d),time=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toLowerCase();
+ const when=k===todayKey()?'today at '+time:k===addDays(todayKey(),-1)?'yesterday at '+time:d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+ return 'Bookings checked '+when+'.'+(Date.now()-t>36*3600e3?' Newer bookings may not show yet.':'');
+}
 function apply(rj,mj,cj){
-  days={};for(const [k,v] of Object.entries(rj.days||{}))days[k]={rooms:v};
-  manual={};for(const [k,v] of Object.entries(mj||{}))manual[k]={rooms:v};
-  cap=cj||{};
-  const t=Date.parse(rj.updatedAt||'');
-  $('upd').textContent=(t&&Date.now()-t>36*3600e3)?'Rooms last checked '+new Date(t).toLocaleDateString([], {weekday:'short',month:'numeric',day:'numeric'})+'. Newer bookings may not show yet.':'';
-  render();
+ days={};for(const [k,v] of Object.entries(rj.days||{}))if(Array.isArray(v))days[k]=v;
+ manual={};for(const [k,v] of Object.entries(mj||{}))if(Array.isArray(v))manual[k]=v;
+ cap=isObj(cj)?cj:{};loaded=true;
+ $('upd').textContent=updatedText(rj.updatedAt);
+ render();
 }
 async function load(){
- if(!Object.keys(days).length){const r=saved('rooms.json');if(roomsOK(r))apply(r,saved('manual.json'),saved('capacity.json'))}
+ if(!loaded){const r=saved('rooms.json');if(roomsOK(r))apply(r,saved('manual.json'),saved('capacity.json'))}
  try{
-  const [rj,mj,cj]=await Promise.all([getJSON('rooms.json',roomsOK),getJSON('manual.json').catch(()=>saved('manual.json')||({})),getJSON('capacity.json').catch(()=>saved('capacity.json')||({}))]);
+  const [rj,mj,cj]=await Promise.all([getJSON('rooms.json',roomsOK),getJSON('manual.json').catch(()=>saved('manual.json')||{}),getJSON('capacity.json').catch(()=>saved('capacity.json')||{})]);
   apply(rj,mj,cj);
- }catch(e){if(!Object.keys(days).length)$('upd').textContent='Couldn’t load the rooms. Pull down to refresh.'}
+ }catch(e){if(!loaded){$('dtitle').textContent='Couldn’t load rooms';$('upd').textContent='Check your connection and refresh the page.'}}
 }
-getJSON('site.json').then(j=>{const n=j&&j.announcement,b=$('announce');if(typeof n==='string'&&n.trim()){b.textContent=n.trim();b.hidden=false}const u=j&&j.requestFormUrl;if(typeof u==='string'&&/^https:\/\//.test(u)){const a=$('formlink');a.href=u;a.removeAttribute('aria-disabled');a.textContent='Open the request form';a.target='_blank';a.rel='noopener'}}).catch(()=>{});
+getJSON('site.json').then(j=>{
+ const n=j&&j.announcement;if(typeof n==='string'&&n.trim()){$('announceText').textContent=n.trim();$('announce').hidden=false}
+ const u=j&&j.requestFormUrl;if(typeof u==='string'&&/^https:\/\//.test(u)){const a=$('formlink');a.href=u;a.removeAttribute('aria-disabled');a.textContent='Open the request form';a.target='_blank';a.rel='noopener'}
+}).catch(()=>{});
 load();setInterval(load,5*60e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 }
