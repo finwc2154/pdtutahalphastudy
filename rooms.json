@@ -1,27 +1,6 @@
 {
- "updatedAt": "2026-12-16T18:15:57Z",
+ "updatedAt": "2026-12-17T20:03:49Z",
  "days": {
-  "2026-12-16": [
-   {
-    "room": "3300A",
-    "start": "08:00",
-    "end": "11:00",
-    "kind": "Study room"
-   },
-   {
-    "room": "1110",
-    "start": "11:00",
-    "end": "14:00",
-    "kind": "Classroom",
-    "freeUntil": "16:30"
-   },
-   {
-    "room": "2130M",
-    "start": "14:00",
-    "end": "20:00",
-    "kind": "Study room"
-   }
-  ],
   "2026-12-17": [
    {
     "room": "3300C",
